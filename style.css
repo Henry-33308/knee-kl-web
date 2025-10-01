@@ -1,0 +1,94 @@
+:root{
+  --bg1:#0f172a; --bg2:#111827; --glass:#ffffff14; --border:#ffffff2a;
+  --text:#e5e7eb; --muted:#94a3b8; --primary:#60a5fa; --accent:#22d3ee;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:'Inter',system-ui,Arial; color:var(--text);
+  background:
+    radial-gradient(1000px 800px at 10% 10%, #0ea5e9 0%, transparent 55%),
+    radial-gradient(900px 700px at 90% 20%, #22d3ee55 0%, transparent 60%),
+    linear-gradient(160deg, var(--bg1), var(--bg2) 60%);
+  overflow-x:hidden;
+}
+.bg-gradient{position:fixed; inset:0; filter:blur(40px); opacity:.5; pointer-events:none}
+
+.header{
+  max-width:1100px; margin:24px auto; padding:18px 22px; border:1px solid var(--border);
+  border-radius:16px; display:flex; align-items:center; justify-content:space-between;
+  background:var(--glass); backdrop-filter: blur(14px) saturate(130%); box-shadow:0 10px 40px #0007;
+}
+.brand{display:flex; gap:16px; align-items:center}
+.logo{font-size:28px; width:44px; height:44px; display:grid; place-items:center;
+  background:linear-gradient(135deg,#1e293b,#0f172a); border:1px solid var(--border);
+  border-radius:12px; box-shadow:0 8px 30px #0007}
+.header h1{margin:0 0 4px; font-size:20px; font-weight:800}
+.header p{margin:0; color:var(--muted)}
+.meta{display:flex; gap:10px; align-items:center}
+.chip{padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:var(--glass)}
+.chip.success{border-color:#22c55e55}
+
+.container{max-width:1100px; margin:0 auto 60px; display:grid; gap:18px}
+.glass{background:var(--glass); backdrop-filter: blur(14px) saturate(130%); box-shadow:0 10px 40px #0006; border:1px solid var(--border)}
+.uploader{padding:20px; border-radius:18px}
+.result{padding:20px; border-radius:18px}
+
+.dropzone{
+  border:2px dashed var(--border); border-radius:16px; padding:28px; text-align:center;
+  transition:all .25s ease; position:relative; overflow:hidden; background:#0b122088;
+}
+.dropzone.hover{border-color:var(--accent); box-shadow:0 0 0 3px #22d3ee44 inset}
+.dz-inner h3{margin:6px 0 8px; font-size:22px}
+.hint{color:var(--muted); margin:8px 0 0}
+
+.preview{margin:18px 0 0; display:flex; justify-content:center}
+.preview img{max-width:100%; max-height:360px; border-radius:12px; border:1px solid var(--border); display:none}
+
+.actions{display:flex; align-items:center; gap:12px; margin-top:14px}
+.btn{padding:12px 18px; border-radius:12px; border:1px solid var(--border); color:var(--text);
+  background:linear-gradient(135deg,#0ea5e9,#6366f1); cursor:pointer; font-weight:700;
+  box-shadow:0 10px 30px #0006; transition:transform .1s ease, filter .2s ease}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(135deg,#22d3ee,#60a5fa)}
+.btn.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #60a5fa66}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+.loader{width:28px;height:28px;border:3px solid #ffffff44;border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hidden{display:none}
+
+.error{margin-top:10px; padding:10px 12px; border-radius:10px; background:#ef444433; border:1px solid #ef444477}
+.note{color:var(--muted); margin:12px 0 0}
+
+.result h2{margin:0 0 12px}
+.grid{display:grid; grid-template-columns: 1fr 1.4fr; gap:16px}
+.result-card{padding:16px; border:1px solid var(--border); border-radius:14px; background:linear-gradient(180deg,#11182788,#0b122088)}
+.result-label{color:var(--muted); margin-bottom:6px}
+.pred{font-size:36px; font-weight:800; letter-spacing:1px}
+.result-sub{color:var(--muted); margin-top:6px}
+.chart{width:100%; height:320px; background:transparent; border:1px dashed var(--border); border-radius:12px; padding:8px}
+
+.footer{max-width:1100px; margin:30px auto 40px; text-align:center; color:var(--muted)}
+
+/* Ảnh hiệu ứng hai bên rìa */
+.edge-img{
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%) scale(1);
+  opacity: 0.22;
+  filter: drop-shadow(0 20px 40px #0006);
+  pointer-events: none;
+  z-index: -1;
+  max-height: 70vh;
+  animation: floatY 6s ease-in-out infinite;
+}
+.edge-left  { left: -40px;  transform-origin: left center; }
+.edge-right { right: -40px; transform-origin: right center; }
+@keyframes floatY{0%{transform:translateY(-50%)}50%{transform:translateY(-48%)}100%{transform:translateY(-50%)}}
+
+@media (max-width: 900px){
+  .grid{grid-template-columns:1fr}
+  .edge-img{display:none} /* ẩn ảnh rìa trên mobile */
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Knee KL Classification</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Ảnh hiệu ứng hai bên rìa -->
+  <img class="edge-img edge-left"  src="https://img.pikbest.com/png-images/20240831/sport-men-knee-injury-cartoon-art-_10780902.png!bw700"  alt="">
+  <img class="edge-img edge-right" src="https://png.pngtree.com/png-clipart/20210223/ourlarge/pngtree-character-knee-injury-clipart-png-image_2934699.jpg" alt="">
+
+  <div class="bg-gradient"></div>
+
+  <header class="header glass">
+    <div class="brand">
+      <div class="logo">🦴</div>
+      <div>
+       
+        <h>AI hỗ trợ phân loại thoái hóa khớp gối</h>
+      </div>
+    </div>
+   
+  </header>
+
+  <main class="container">
+    <section class="uploader glass">
+      <div id="dropzone" class="dropzone">
+        <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.bmp" hidden/>
+        <div class="dz-inner">
+          <h3>Kéo thả ảnh X-quang vào đây</h3>
+          <p>hoặc</p>
+          <button id="chooseBtn" class="btn primary">Chọn ảnh</button>
+          <p class="hint">Hỗ trợ PNG, JPG, JPEG, BMP • Tối đa 10MB</p>
+        </div>
+      </div>
+
+      <div class="preview">
+        <img id="previewImg" alt="Preview sẽ hiển thị ở đây"/>
+      </div>
+
+      <div class="actions">
+        <button id="analyzeBtn" class="btn pulse" disabled>Phân tích</button>
+        <div id="loading" class="loader hidden"></div>
+      </div>
+      <p class="note">⚠️ Công cụ hỗ trợ tham khảo, <b>không thay thế</b> chẩn đoán của bác sĩ.</p>
+      <div id="errorBox" class="error hidden"></div>
+    </section>
+
+    <section class="result glass">
+      <h2>Kết quả</h2>
+      <div class="grid">
+        <div class="result-card">
+          <div class="result-label">Mức KL dự đoán</div>
+          <div id="predClass" class="pred">—</div>
+          <div class="result-sub">
+            Độ tự tin: <span id="predConf">—</span> • Thời gian: <span id="latency">—</span> ms
+          </div>
+        </div>
+        <canvas id="probChart" class="chart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2025 Demo for Research/Competition</span>
+  </footer>
+
+  <!-- Gán giá trị hiển thị (không dùng Jinja) -->
+ 
+</body>
+</html>
